@@ -1,0 +1,126 @@
+/* Hero Slideshow */
+.hero-slideshow {
+    position: relative;
+    height: 90vh;
+    overflow: hidden;
+}
+
+.slide {
+    display: none;
+    height: 100%;
+    position: relative;
+}
+
+.slide.active {
+    display: block;
+    animation: fadeInScale 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(1.1);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.4), rgba(0,0,0,0.2));
+    z-index: 1;
+}
+
+/* Slide Content */
+.slide-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    z-index: 2;
+}
+
+.slide.active .slide-content h1 {
+    animation: slideUp 1s 0.3s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.slide.active .slide-content p {
+    animation: slideUp 1s 0.5s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.slide.active .slide-content .btn-primary {
+    animation: slideUp 1s 0.7s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slide-content h1 {
+    font-size: 72px;
+    margin-bottom: 20px;
+    letter-spacing: 5px;
+    font-weight: 300;
+    text-shadow: 2px 2px 20px rgba(0,0,0,0.3);
+}
+
+.slide-content p {
+    font-size: 18px;
+    margin-bottom: 40px;
+    letter-spacing: 3px;
+    text-shadow: 1px 1px 10px rgba(0,0,0,0.3);
+}
+
+/* Slide Navigation Dots */
+.slide-nav {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    z-index: 3;
+}
+
+.slide-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid transparent;
+}
+
+.slide-dot:hover {
+    background: rgba(255,255,255,0.7);
+    transform: scale(1.2);
+}
+
+.slide-dot.active {
+    background: white;
+    border-color: var(--accent);
+    transform: scale(1.3);
+}

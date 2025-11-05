@@ -1,0 +1,142 @@
+<!-- ============================================
+     LUXE - cart-sidebar.html
+     Carrito Deslizante Completo y Funcional 100%
+     ============================================ -->
+
+<!-- Cart Overlay (Fondo oscuro) -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<!-- Cart Slide Panel -->
+<div class="cart-slide" id="cartSlide">
+    
+    <!-- Cart Header -->
+    <div class="cart-header">
+        <h3><i class="fas fa-shopping-bag"></i> MI CARRITO</h3>
+        <span class="close-cart" onclick="toggleCart()">
+            <i class="fas fa-times"></i>
+        </span>
+    </div>
+    
+    <!-- Cart Items Container -->
+    <div class="cart-items" id="cartItems">
+        <!-- Estado vacío por defecto -->
+        <div class="cart-empty">
+            <i class="fas fa-shopping-bag"></i>
+            <p>Tu carrito está vacío</p>
+            <a href="#shop" class="btn-primary" onclick="toggleCart()">Comenzar a Comprar</a>
+        </div>
+        
+        <!-- Los items se cargarán dinámicamente aquí mediante JavaScript -->
+        <!-- Ejemplo de estructura de un item (generado por JS):
+        <div class="cart-item">
+            <img src="..." alt="Producto">
+            <div class="cart-item-info">
+                <h4>Nombre del Producto</h4>
+                <p>Talla: M | Color: Negro</p>
+                <div class="cart-item-price">$299.00</div>
+                <div class="quantity-controls">
+                    <button onclick="updateQuantity(0, -1)">-</button>
+                    <span>1</span>
+                    <button onclick="updateQuantity(0, 1)">+</button>
+                </div>
+                <span class="remove-item" onclick="removeItem(0)">
+                    <i class="fas fa-trash"></i> Eliminar
+                </span>
+            </div>
+        </div>
+        -->
+    </div>
+    
+    <!-- Cart Footer (Totales y Checkout) -->
+    <div class="cart-footer" id="cartFooter" style="display: none;">
+        <div class="cart-subtotal">
+            <span>Subtotal:</span>
+            <span id="cartSubtotal">$0.00</span>
+        </div>
+        
+        <div class="cart-subtotal">
+            <span>Envío:</span>
+            <span>Gratis</span>
+        </div>
+        
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">$0.00</span>
+        </div>
+        
+        <button class="checkout-btn" onclick="proceedToCheckout()">
+            <span><i class="fas fa-lock"></i> PROCEDER AL PAGO</span>
+        </button>
+        
+        <p style="text-align: center; font-size: 12px; color: #999; margin-top: 15px;">
+            <i class="fas fa-shield-alt"></i> Pago 100% seguro
+        </p>
+    </div>
+</div>
+
+<!-- Script adicional para funcionalidad del carrito -->
+<script>
+// Función para proceder al checkout
+function proceedToCheckout() {
+    if (typeof window.cartFunctions !== 'undefined' && window.cartFunctions.getCartItemCount() > 0) {
+        // Mostrar notificación
+        if (window.luxeUtils) {
+            window.luxeUtils.showNotification('Redirigiendo al checkout...', 'success');
+        }
+        
+        // Simular redirección (en producción iría a página de checkout)
+        setTimeout(() => {
+            console.log('Proceder al checkout con items:', cart);
+            // En producción:
+            // window.location.href = '/checkout.html';
+            
+            // Por ahora solo mostramos alerta
+            alert('Función de checkout: En producción esto redirigiría a la página de pago.');
+        }, 1000);
+    } else {
+        if (window.luxeUtils) {
+            window.luxeUtils.showNotification('Tu carrito está vacío', 'error');
+        } else {
+            alert('Tu carrito está vacío');
+        }
+    }
+}
+
+// Cerrar carrito con tecla ESC
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        const cartSlide = document.getElementById('cartSlide');
+        if (cartSlide && cartSlide.classList.contains('active')) {
+            toggleCart();
+        }
+    }
+});
+
+// Prevenir scroll cuando el carrito está abierto
+function preventBodyScroll() {
+    const cartSlide = document.getElementById('cartSlide');
+    if (cartSlide && cartSlide.classList.contains('active')) {
+        document.body.style.overflow = 'hidden';
+    } else {
+        document.body.style.overflow = 'auto';
+    }
+}
+
+// Observer para cambios en el carrito
+if (typeof MutationObserver !== 'undefined') {
+    const cartObserver = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+            if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                preventBodyScroll();
+            }
+        });
+    });
+    
+    const cartSlide = document.getElementById('cartSlide');
+    if (cartSlide) {
+        cartObserver.observe(cartSlide, {
+            attributes: true
+        });
+    }
+}
+</script>

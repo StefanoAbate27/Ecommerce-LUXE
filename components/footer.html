@@ -1,0 +1,298 @@
+<!-- Newsletter Section -->
+<section class="newsletter">
+    <div class="newsletter-content">
+        <h2><i class="fas fa-envelope"></i> SUSCRÍBETE A NUESTRO NEWSLETTER</h2>
+        <p>Recibe las últimas novedades, ofertas exclusivas y mucho más directamente en tu bandeja de entrada</p>
+        
+        <form class="newsletter-form" id="newsletterForm" onsubmit="handleNewsletterSubmit(event)">
+            <input 
+                type="email" 
+                id="newsletterEmail"
+                placeholder="Tu correo electrónico" 
+                required
+                pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+                aria-label="Correo electrónico">
+            
+            <button type="submit" id="newsletterButton">
+                <span>Suscribirse</span>
+            </button>
+        </form>
+        
+        <p style="margin-top: 20px; font-size: 12px; opacity: 0.8;">
+            <i class="fas fa-lock"></i> Tu privacidad es importante. No compartimos tu información.
+        </p>
+    </div>
+</section>
+
+<!-- Footer Principal -->
+<footer>
+    <div class="footer-content">
+        <!-- Sección: Acerca de LUXE -->
+        <div class="footer-section">
+            <h4><i class="fas fa-info-circle"></i> Acerca de LUXE</h4>
+            <p style="color: #666; font-size: 14px; line-height: 1.8;">
+                Somos una marca de moda de lujo dedicada a ofrecer las mejores piezas de diseño exclusivo para clientes que valoran la elegancia y calidad excepcional.
+            </p>
+            
+            <!-- Redes Sociales -->
+            <div class="social-icons">
+                <a href="https://facebook.com" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   aria-label="Síguenos en Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                
+                <a href="https://instagram.com" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   aria-label="Síguenos en Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                
+                <a href="https://twitter.com" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   aria-label="Síguenos en Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                
+                <a href="https://pinterest.com" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   aria-label="Síguenos en Pinterest">
+                    <i class="fab fa-pinterest"></i>
+                </a>
+            </div>
+            
+            <!-- Información de contacto -->
+            <div style="margin-top: 25px; color: #666; font-size: 13px;">
+                <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                <p><i class="fas fa-envelope"></i> info@luxe.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Fashion Ave, New York, NY 10001</p>
+            </div>
+        </div>
+        
+        <!-- Sección: Compras -->
+        <div class="footer-section">
+            <h4><i class="fas fa-shopping-bag"></i> Compras</h4>
+            <ul>
+                <li><a href="#new">Novedades</a></li>
+                <li><a href="#collections">Colecciones</a></li>
+                <li><a href="#bestsellers">Best Sellers</a></li>
+                <li><a href="#sale">Ofertas</a></li>
+                <li><a href="#gift">Tarjetas de Regalo</a></li>
+                <li><a href="#lookbook">Lookbook</a></li>
+                <li><a href="#categories">Todas las Categorías</a></li>
+            </ul>
+        </div>
+        
+        <!-- Sección: Ayuda -->
+        <div class="footer-section">
+            <h4><i class="fas fa-question-circle"></i> Ayuda</h4>
+            <ul>
+                <li><a href="#faq">Preguntas Frecuentes</a></li>
+                <li><a href="#shipping">Envíos y Devoluciones</a></li>
+                <li><a href="#size">Guía de Tallas</a></li>
+                <li><a href="#contact">Contacto</a></li>
+                <li><a href="#track">Rastrear Pedido</a></li>
+                <li><a href="#care">Cuidado de Productos</a></li>
+                <li><a href="#warranty">Garantía</a></li>
+            </ul>
+        </div>
+        
+        <!-- Sección: Información -->
+        <div class="footer-section">
+            <h4><i class="fas fa-shield-alt"></i> Información</h4>
+            <ul>
+                <li><a href="#about">Sobre Nosotros</a></li>
+                <li><a href="#careers">Trabaja con Nosotros</a></li>
+                <li><a href="#privacy">Política de Privacidad</a></li>
+                <li><a href="#terms">Términos y Condiciones</a></li>
+                <li><a href="#sustainability">Sostenibilidad</a></li>
+                <li><a href="#press">Prensa</a></li>
+                <li><a href="#investors">Inversores</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+        <p>
+            &copy; <span id="currentYear">2025</span> LUXE. Todos los derechos reservados.
+            <span style="margin: 0 10px;">|</span>
+            <a href="#privacy" style="color: inherit; text-decoration: none;">Privacidad</a>
+            <span style="margin: 0 10px;">|</span>
+            <a href="#terms" style="color: inherit; text-decoration: none;">Términos</a>
+        </p>
+        
+        <!-- Iconos de Métodos de Pago -->
+        <div class="payment-icons">
+            <i class="fab fa-cc-visa" title="Visa"></i>
+            <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+            <i class="fab fa-cc-amex" title="American Express"></i>
+            <i class="fab fa-cc-paypal" title="PayPal"></i>
+            <i class="fab fa-cc-apple-pay" title="Apple Pay"></i>
+            <i class="fab fa-google-pay" title="Google Pay"></i>
+        </div>
+    </div>
+    
+    <!-- Certificaciones y Badges (Opcional) -->
+    <div style="text-align: center; padding: 20px 0; border-top: 1px solid #e5e5e5;">
+        <p style="font-size: 12px; color: #999; margin-bottom: 10px;">
+            <i class="fas fa-certificate"></i> Sitio Seguro | 
+            <i class="fas fa-truck"></i> Envío Internacional | 
+            <i class="fas fa-award"></i> Calidad Garantizada | 
+            <i class="fas fa-leaf"></i> Moda Sostenible
+        </p>
+    </div>
+</footer>
+
+<!-- Scroll to Top Button -->
+<div class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+    <i class="fas fa-chevron-up"></i>
+</div>
+
+<!-- Scripts adicionales para funcionalidad del footer -->
+<script>
+// Manejar envío del newsletter
+function handleNewsletterSubmit(event) {
+    event.preventDefault();
+    
+    const emailInput = document.getElementById('newsletterEmail');
+    const submitButton = document.getElementById('newsletterButton');
+    const email = emailInput.value;
+    
+    // Validar email
+    if (!email || !validateEmail(email)) {
+        if (window.luxeUtils) {
+            window.luxeUtils.showNotification('Por favor ingresa un email válido', 'error');
+        } else {
+            alert('Por favor ingresa un email válido');
+        }
+        return;
+    }
+    
+    // Deshabilitar botón y mostrar loading
+    submitButton.disabled = true;
+    submitButton.innerHTML = '<span><i class="fas fa-spinner fa-spin"></i> Suscribiendo...</span>';
+    
+    // Simular envío al servidor
+    setTimeout(() => {
+        // Guardar en localStorage
+        if (typeof Storage !== 'undefined') {
+            let subscribers = JSON.parse(localStorage.getItem('luxeSubscribers') || '[]');
+            
+            // Verificar si ya está suscrito
+            if (subscribers.includes(email)) {
+                if (window.luxeUtils) {
+                    window.luxeUtils.showNotification('Este email ya está suscrito', 'error');
+                } else {
+                    alert('Este email ya está suscrito');
+                }
+            } else {
+                subscribers.push(email);
+                localStorage.setItem('luxeSubscribers', JSON.stringify(subscribers));
+                
+                if (window.luxeUtils) {
+                    window.luxeUtils.showNotification('¡Gracias por suscribirte! Revisa tu email.', 'success');
+                } else {
+                    alert('¡Gracias por suscribirte! Te enviaremos las mejores ofertas.');
+                }
+                
+                // Limpiar formulario
+                emailInput.value = '';
+            }
+        }
+        
+        // Restaurar botón
+        submitButton.disabled = false;
+        submitButton.innerHTML = '<span>Suscribirse</span>';
+        
+    }, 1500);
+}
+
+// Validar formato de email
+function validateEmail(email) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+}
+
+// Actualizar año automáticamente
+document.addEventListener('DOMContentLoaded', function() {
+    const yearSpan = document.getElementById('currentYear');
+    if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+    }
+    
+    // Añadir efecto hover a los enlaces del footer
+    const footerLinks = document.querySelectorAll('footer a');
+    footerLinks.forEach(link => {
+        link.addEventListener('mouseenter', function() {
+            this.style.transition = 'all 0.3s ease';
+        });
+    });
+    
+    // Track clicks en redes sociales (analytics)
+    const socialLinks = document.querySelectorAll('.social-icons a');
+    socialLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            const platform = this.getAttribute('aria-label');
+            console.log('Click en red social:', platform);
+            // Aquí iría el código de analytics
+            // gtag('event', 'social_click', { platform: platform });
+        });
+    });
+});
+
+// Animación de entrada para el footer
+function animateFooterOnScroll() {
+    const footer = document.querySelector('footer');
+    if (!footer) return;
+    
+    const footerPosition = footer.getBoundingClientRect().top;
+    const screenPosition = window.innerHeight;
+    
+    if (footerPosition < screenPosition) {
+        footer.style.opacity = '1';
+        footer.style.transform = 'translateY(0)';
+    }
+}
+
+// Inicializar animación del footer
+document.addEventListener('DOMContentLoaded', function() {
+    const footer = document.querySelector('footer');
+    if (footer) {
+        footer.style.opacity = '0';
+        footer.style.transform = 'translateY(30px)';
+        footer.style.transition = 'all 0.6s ease';
+    }
+    
+    window.addEventListener('scroll', animateFooterOnScroll);
+    animateFooterOnScroll(); // Llamar una vez al cargar
+});
+
+// Prevenir spam en el formulario de newsletter
+let newsletterSubmitCount = 0;
+const maxSubmits = 3;
+
+const originalSubmit = handleNewsletterSubmit;
+handleNewsletterSubmit = function(event) {
+    newsletterSubmitCount++;
+    
+    if (newsletterSubmitCount > maxSubmits) {
+        event.preventDefault();
+        if (window.luxeUtils) {
+            window.luxeUtils.showNotification('Por favor espera un momento antes de intentar de nuevo', 'error');
+        }
+        
+        setTimeout(() => {
+            newsletterSubmitCount = 0;
+        }, 60000); // Reset después de 1 minuto
+        
+        return;
+    }
+    
+    originalSubmit(event);
+};
+</script>

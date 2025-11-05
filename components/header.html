@@ -1,0 +1,231 @@
+<!-- Announcement Bar (Barra de Anuncios) -->
+<div class="announcement-bar">
+    <span>ENVÍO GRATIS EN PEDIDOS SUPERIORES A $150 | NUEVA COLECCIÓN DISPONIBLE</span>
+</div>
+
+<!-- Header Principal -->
+<header id="header">
+    <nav>
+        <!-- Mobile Menu Toggle -->
+        <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        
+        <!-- Logo -->
+        <div class="logo" onclick="scrollToTop()">LUXE</div>
+        
+        <!-- Navigation Links -->
+        <ul class="nav-links">
+            <!-- Novedades -->
+            <li>
+                <a href="#new">
+                    <i class="fas fa-star"></i> Novedades
+                </a>
+            </li>
+            
+            <!-- Colecciones con Mega Menú -->
+            <li>
+                <a href="#collections">
+                    <i class="fas fa-th-large"></i> Colecciones
+                </a>
+                
+                <!-- Mega Menu -->
+                <div class="mega-menu">
+                    <!-- Sección: Ropa -->
+                    <div class="mega-menu-section">
+                        <h4><i class="fas fa-tshirt"></i> Ropa</h4>
+                        <ul>
+                            <li><a href="#vestidos">Vestidos de Gala</a></li>
+                            <li><a href="#blusas">Blusas Elegantes</a></li>
+                            <li><a href="#pantalones">Pantalones Premium</a></li>
+                            <li><a href="#abrigos">Abrigos de Lujo</a></li>
+                            <li><a href="#faldas">Faldas Exclusivas</a></li>
+                            <li><a href="#chaquetas">Chaquetas Designer</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Sección: Accesorios -->
+                    <div class="mega-menu-section">
+                        <h4><i class="fas fa-gem"></i> Accesorios</h4>
+                        <ul>
+                            <li><a href="#bolsos">Bolsos de Diseñador</a></li>
+                            <li><a href="#zapatos">Zapatos Exclusivos</a></li>
+                            <li><a href="#joyeria">Joyería Fina</a></li>
+                            <li><a href="#gafas">Gafas de Sol</a></li>
+                            <li><a href="#cinturones">Cinturones de Cuero</a></li>
+                            <li><a href="#bufandas">Bufandas de Seda</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Sección: Temporada -->
+                    <div class="mega-menu-section">
+                        <h4><i class="fas fa-fire"></i> Temporada</h4>
+                        <ul>
+                            <li><a href="#primavera">Primavera 2025</a></li>
+                            <li><a href="#verano">Verano 2025</a></li>
+                            <li><a href="#bestsellers">Best Sellers</a></li>
+                            <li><a href="#ofertas">Ofertas Especiales</a></li>
+                            <li><a href="#new-arrivals">Nuevos Ingresos</a></li>
+                            <li><a href="#limited">Edición Limitada</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Imagen Destacada del Mega Menú -->
+                    <div class="mega-menu-image">
+                        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&h=500&fit=crop" 
+                             alt="Colección Destacada"
+                             loading="lazy">
+                        <div style="position: absolute; bottom: 20px; left: 20px; color: white; z-index: 2;">
+                            <h3 style="font-size: 18px; margin-bottom: 5px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+                                Nueva Colección
+                            </h3>
+                            <p style="font-size: 14px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
+                                Primavera 2025
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            
+            <!-- Lookbook -->
+            <li>
+                <a href="#lookbook">
+                    <i class="fas fa-images"></i> Lookbook
+                </a>
+            </li>
+            
+            <!-- Nosotros -->
+            <li>
+                <a href="#about">
+                    <i class="fas fa-info-circle"></i> Nosotros
+                </a>
+            </li>
+        </ul>
+
+        <!-- Navigation Icons -->
+        <div class="nav-icons">
+            <!-- Búsqueda -->
+            <i class="fas fa-search" 
+               onclick="handleSearchClick()"
+               title="Buscar"
+               aria-label="Buscar"></i>
+            
+            <!-- Mi Cuenta -->
+            <i class="fas fa-user" 
+               onclick="handleUserClick()"
+               title="Mi Cuenta"
+               aria-label="Mi Cuenta"></i>
+            
+            <!-- Favoritos -->
+            <i class="fas fa-heart" 
+               onclick="handleWishlistClick()"
+               title="Favoritos"
+               aria-label="Favoritos"></i>
+            
+            <!-- Carrito -->
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-bag" 
+                   title="Carrito"
+                   aria-label="Carrito de compras"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- Scripts adicionales para funcionalidad del header -->
+<script>
+// Manejar click en búsqueda
+function handleSearchClick() {
+    if (window.luxeUtils) {
+        window.luxeUtils.showNotification('Función de búsqueda próximamente', 'success');
+    } else {
+        alert('Búsqueda: Función próximamente');
+    }
+    // En producción: abrir modal de búsqueda o redirigir a página de búsqueda
+}
+
+// Manejar click en usuario
+function handleUserClick() {
+    if (window.luxeUtils) {
+        window.luxeUtils.showNotification('Inicia sesión para acceder a tu cuenta', 'success');
+    } else {
+        alert('Mi Cuenta: Función próximamente');
+    }
+    // En producción: abrir modal de login o redirigir a página de cuenta
+}
+
+// Manejar click en wishlist
+function handleWishlistClick() {
+    if (window.luxeUtils) {
+        window.luxeUtils.showNotification('Favoritos: Función próximamente', 'success');
+    } else {
+        alert('Favoritos: Función próximamente');
+    }
+    // En producción: abrir panel de favoritos
+}
+
+// Animación adicional para el logo
+document.addEventListener('DOMContentLoaded', function() {
+    const logo = document.querySelector('.logo');
+    if (logo) {
+        logo.addEventListener('mouseenter', function() {
+            this.style.transform = 'scale(1.05)';
+        });
+        
+        logo.addEventListener('mouseleave', function() {
+            this.style.transform = 'scale(1)';
+        });
+    }
+    
+    // Actualizar año en announcement bar si tiene fecha
+    const announcementBar = document.querySelector('.announcement-bar span');
+    if (announcementBar) {
+        const currentYear = new Date().getFullYear();
+        // Opcional: actualizar con año actual si es necesario
+    }
+});
+
+// Efecto de scroll para el header
+let lastScrollTop = 0;
+window.addEventListener('scroll', function() {
+    const header = document.getElementById('header');
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    
+    // Agregar sombra al hacer scroll
+    if (scrollTop > 50) {
+        header.classList.add('scrolled');
+    } else {
+        header.classList.remove('scrolled');
+    }
+    
+    // Opcional: Ocultar header al hacer scroll hacia abajo (descomentar si se desea)
+    /*
+    if (scrollTop > lastScrollTop && scrollTop > 200) {
+        header.style.transform = 'translateY(-100%)';
+    } else {
+        header.style.transform = 'translateY(0)';
+    }
+    lastScrollTop = scrollTop;
+    */
+});
+
+// Cerrar mega menú al hacer click fuera
+document.addEventListener('click', function(e) {
+    const navLinks = document.querySelector('.nav-links');
+    const megaMenus = document.querySelectorAll('.mega-menu');
+    
+    if (navLinks && !navLinks.contains(e.target)) {
+        megaMenus.forEach(menu => {
+            menu.style.display = 'none';
+        });
+    }
+});
+
+// Prevenir cierre del mega menú al hacer click dentro de él
+document.querySelectorAll('.mega-menu').forEach(menu => {
+    menu.addEventListener('click', function(e) {
+        e.stopPropagation();
+    });
+});
+</script>
